@@ -1,0 +1,434 @@
+<mvc:View controllerName="barcode.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form" displayBlock="true">
+
+    <Page title="Barcode Scanner">
+
+        <content>
+
+            <Panel backgroundDesign="Transparent" class="myBorderPanel">
+
+                <l:Grid defaultSpan="XL6 L6 M6 S12">
+
+                    <Input id="idAction" placeholder="Select Action" showValueHelp="true" width="60%" valueHelpRequest="onActionVH"/>
+
+                    <Input width="60%" id="idMovementType" placeholder="Movement Type" showValueHelp="true" valueHelpRequest="onMovementTypeVH"/>
+
+
+
+                </l:Grid>
+                <Input width="20%" id="idPo" visible="{ui>/showPO}" placeholder="Enter PO Number"/>
+
+                <Button text="PO Details" type="Emphasized" visible="{ui>/showPO}" press="onPoDetails"/>
+            </Panel>
+            <Panel visible="{ui>/showReceiptPanel}" expandable="false">
+                <Toolbar class="purpleToolbar">
+                    <Title text="Header Details"/>
+
+                </Toolbar>
+
+                <l:Grid defaultSpan="XL6 L6 M6 S12">
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                        <Label text="Document Date"/>
+                        <DatePicker id="idDocDate2"/>
+
+                        <Label text="Posting Date"/>
+                        <DatePicker id="idPostingDate2"/>
+                        <Label text="Bill of Loading"/>
+                        <Input id="idBillofLoading2"/>
+                        <Label text="Material Description"/>
+                        <Input id="idMaterialDesc2"/>
+
+
+
+                    </f:SimpleForm>
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                        <Label text="Material Slip"/>
+                        <Input id="idMaterialSlip2"/>
+                        <Label text="Supplier"/>
+                        <Input id="idSupplier2"/>
+                        <Label text="Delivary Note"/>
+                        <Input id="idDelivaryNote2"/>
+
+                        <Label text="Doc Header Text"/>
+                        <Input id="idDocText2"/>
+
+                    </f:SimpleForm>
+
+                </l:Grid>
+
+
+                <Toolbar class="purpleToolbar">
+                    <Title text="Material Details"/>
+                </Toolbar>
+
+                <Table id="idMaterialTable3" width="100%" items="{/ReceiptMaterials}" growing="true" growingScrollToLoad="true" autoPopinMode="true">
+
+                    <columns>
+
+                        <Column importance="High">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column importance="High">
+                            <Text text="Material Desc"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Item"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Quantity"/>
+                        </Column>
+                        <Column importance="Low">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column importance="Low">
+                            <Text text="Storage Location"/>
+                        </Column>
+                        <Column importance="Low">
+                            <Text text="Text"/>
+                        </Column>
+                        <Column importance="Low">
+                            <Text text="Profit Center"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Serial Number"/>
+                        </Column>
+
+
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{Material}"/>
+                                <Text text="{MaterialDesc}"/>
+                                <Text text="{item}"/>
+                                <Text text="{Quantity}"/>
+                                <Text text="{Plant}"/>
+                                <Text text="{StorageLocation}"/>
+                                <Text text="{Text}"/>
+                                <Text text="{ProfitCenter}"/>
+
+                                <Button icon="sap-icon://bar-code" text="Serial Number" press="onSerialnumber"/>
+
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+            </Panel>
+
+            <!-- Header Details -->
+
+
+
+            <Panel expandable="false" visible="{ui>/showIssuePanel}">
+                <Toolbar class="purpleToolbar">
+                    <Title text="Header Details"/>
+
+                </Toolbar>
+
+                <l:Grid defaultSpan="XL6 L6 M6 S12">
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                        <Label text="Document Date"/>
+                        <DatePicker id="idDocDate"/>
+
+                        <Label text="Posting Date"/>
+                        <DatePicker id="idPostingDate"/>
+
+
+
+                    </f:SimpleForm>
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                        <Label text="Material Slip"/>
+                        <Input id="idMaterialSlip"/>
+
+                        <Label text="Doc Header Text"/>
+                        <Input id="idDocText"/>
+
+                    </f:SimpleForm>
+
+                </l:Grid>
+
+
+
+                <!-- Material Details -->
+
+
+                <Toolbar class="purpleToolbar">
+                    <Title text="Material Details"/>
+                </Toolbar>
+
+                <Panel visible="{ui>/showMaterialDetails}">
+                    <l:Grid defaultSpan="XL6 L6 M6 S12">
+
+                        <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                            <Label text="Material" required="true"/>
+
+                            <Input id="idMaterial" width="100%">
+
+                            </Input>
+
+                            <Button icon="sap-icon://bar-code" press="onScan">
+                                <layoutData>
+                                    <l:GridData span="XL2 L2 M2 S2"/>
+                                </layoutData>
+                            </Button>
+
+                            <Label required="true" text="Quantity"/>
+                            <StepInput id="idQty" value="1" min="1"/>
+
+                            <Label required="true" text="Plant"/>
+                            <Input id="idPlant" showValueHelp="true" valueHelpRequest="onPlantVH"/>
+                            <Label required="true" text="Profit Center"/>
+                            <Input id="idProfitCenter"/>
+                        </f:SimpleForm>
+                        <f:SimpleForm >
+
+                            <Label required="true" text="Storage Location"/>
+                            <Input id="idStorage" showValueHelp="true" valueHelpRequest="onStorageVH"/>
+
+                            <Label text="Text"/>
+                            <Input id="idText"/>
+
+                            <Label text="GL Account"/>
+                            <Input id="idGL" showValueHelp="true" valueHelpRequest="onGLVH"/>
+
+                            <Label required="true" text="Cost Center"/>
+                            <Input id="idCostCenter" showValueHelp="true" valueHelpRequest="onCostCenterVH"/>
+
+
+                        </f:SimpleForm>
+
+
+                    </l:Grid>
+
+                    <Button text="Add Material" type="Success" press="onAddMaterial"/>
+
+
+
+                </Panel>
+
+                <!-- Material Table -->
+
+                <Toolbar class="purpleToolbar">
+                    <Title text="Added Materials"/>
+                </Toolbar>
+
+                <Table id="idMaterialTable" width="100%" items="{/ReceiptMaterials}" growing="true" growingScrollToLoad="true" autoPopinMode="true">
+
+                    <columns>
+
+                        <Column importance="High">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column importance="High">
+                            <Text text="Quantity"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Storage Location"/>
+                        </Column>
+
+                        <Column importance="Low">
+                            <Text text="Text"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Serial Number"/>
+                        </Column>
+
+                        <Column importance="Low">
+                            <Text text="GL Account"/>
+                        </Column>
+
+                        <Column importance="Low">
+                            <Text text="Cost Center"/>
+                        </Column>
+
+                        <Column importance="High" hAlign="Center">
+                            <Text text="Delete"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{Material}"/>
+                                <Text text="{Quantity}"/>
+                                <Text text="{Plant}"/>
+                                <Text text="{StorageLocation}"/>
+                                <Text text="{Text}"/>
+
+                                <Button icon="sap-icon://bar-code" text="Serial Number" press="onSerialnumber"/>
+
+                                <Text text="{GLAccount}"/>
+                                <Text text="{CostCenter}"/>
+
+                                <Button icon="sap-icon://delete" type="Reject" press="onDeleteRow"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </Panel>
+
+            <!-- Header Details -->
+
+
+            <Panel expandable="false" visible="{ui>/showTransferPanel}">
+                <Toolbar class="purpleToolbar">
+                    <Title text="Header Details"/>
+
+                </Toolbar>
+
+                <l:Grid defaultSpan="XL6 L6 M6 S12">
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                        <Label text="Document Date"/>
+                        <DatePicker id="idDocDate1"/>
+
+                        <Label text="Posting Date"/>
+                        <DatePicker id="idPostingDate1"/>
+                        <Label text="Bill of Loading"/>
+                        <Input id="idBillofLoading1"/>
+
+
+
+                    </f:SimpleForm>
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                        <Label text="Supplier"/>
+                        <Input id="idSupplier1"/>
+                        <Label text="Delivary Note"/>
+                        <Input id="idDelivaryNote1"/>
+
+                        <Label text="Doc Header Text"/>
+                        <Input id="idDocText1"/>
+
+                    </f:SimpleForm>
+
+                </l:Grid>
+
+                <Toolbar class="purpleToolbar">
+                    <Title text="Material Details"/>
+                </Toolbar>
+
+                <Table id="idMaterialTable2" width="100%" items="{/TransferMaterials}" growing="true" growingScrollToLoad="true" autoPopinMode="true">
+
+                    <columns>
+
+                        <Column importance="High">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column importance="High">
+                            <Text text="Material Desc"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Item"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Quantity"/>
+                        </Column>
+                        <Column importance="Low">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column importance="Low">
+                            <Text text="Storage Location"/>
+                        </Column>
+                        <Column importance="Low">
+                            <Text text="Text"/>
+                        </Column>
+                        <Column importance="Low">
+                            <Text text="Profit Center"/>
+                        </Column>
+
+                        <Column importance="Medium">
+                            <Text text="Serial Number"/>
+                        </Column>
+
+
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{Material}"/>
+                                <Text text="{MaterialDesc}"/>
+                                <Text text="{item}"/>
+                                <Text text="{Quantity}"/>
+                                <Text text="{Plant}"/>
+                                <Text text="{StorageLocation}"/>
+                                <Text text="{Text}"/>
+                                <Text text="{ProfitCenter}"/>
+
+                                <Button icon="sap-icon://bar-code" text="Serial Number" press="onSerialnumber"/>
+
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+            </Panel>
+            <l:Grid defaultSpan="XL12 L12 M12 S12">
+                <Button text="Post" type="Success" press="onPost">
+                    <layoutData>
+                        <l:GridData span="XL2 L2 M3 S12" indent="XL10 L10 M9 S0"/>
+                    </layoutData>
+                </Button>
+            </l:Grid>
+
+
+
+        </content>
+
+    </Page>
+
+</mvc:View>

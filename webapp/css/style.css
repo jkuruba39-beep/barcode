@@ -1,0 +1,13 @@
+.purpleToolbar {
+    background-color: #7d6cf0 !important;
+}
+
+.purpleToolbar .sapMTitle {
+    color: white !important;
+    font-weight: bold;
+}
+.myBorderPanel {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    padding: 10px;
+}

@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="StorageDialog"
+        title="Select Storage Location"
+        confirm="onStorageConfirm"
+        cancel="onStorageCancel"
+        items="{storage>/}">
+
+        <StandardListItem
+            title="{storage>Storage}"
+            description="{storage>Description}" />
+
+    </SelectDialog>
+
+</core:FragmentDefinition>

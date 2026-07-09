@@ -1,0 +1,155 @@
+{
+  "ActionSet": [
+    {
+      "title": "A07",
+      "description": "Goods Receipt"
+    },
+    {
+      "title": "A08",
+      "description": "Goods Issue"
+    },
+    {
+      "title": "A09",
+      "description": "Transfer Posting"
+    }
+  ],
+
+  "movementSet": [
+    {
+      "title": "101",
+      "description": "Goods Receipt"
+    },
+    {
+      "title": "201",
+      "description": "GI For Cost Center"
+    },
+    {
+      "title": "311",
+      "description": "Plant to Plant Transfer"
+    }
+  ],
+
+  "PlantSet": [
+    {
+      "title": "1000",
+      "description": "Hyderabad Plant"
+    },
+    {
+      "title": "1100",
+      "description": "Bangalore Plant"
+    },
+    {
+      "title": "1200",
+      "description": "Chennai Plant"
+    }
+  ],
+
+  
+
+  "GlAccountSet": [
+    {
+      "title": "400001",
+      "description": "Raw Material"
+    },
+    {
+      "title": "400002",
+      "description": "Consumables"
+    },
+    {
+      "title": "400003",
+      "description": "Packing Material"
+    },
+    {
+      "title": "400004",
+      "description": "Maintenance Expense"
+    }
+  ],
+  "StorageSet": [
+    {
+      "Plant": "1000",
+      "Storage": "0001",
+      "Description": "Raw Material Store"
+    },
+    {
+      "Plant": "1000",
+      "Storage": "0002",
+      "Description": "Finished Goods Store"
+    },
+    {
+      "Plant": "1000",
+      "Storage": "0003",
+      "Description": "Packing Store"
+    },
+    {
+      "Plant": "1000",
+      "Storage": "0004",
+      "Description": "Quality Store"
+    },
+
+    {
+      "Plant": "1100",
+      "Storage": "0101",
+      "Description": "Raw Material Store"
+    },
+    {
+      "Plant": "1100",
+      "Storage": "0102",
+      "Description": "Finished Goods Store"
+    },
+    {
+      "Plant": "1100",
+      "Storage": "0103",
+      "Description": "Packing Store"
+    },
+    {
+      "Plant": "1100",
+      "Storage": "0104",
+      "Description": "Quality Store"
+    },
+
+    {
+      "Plant": "1200",
+      "Storage": "0201",
+      "Description": "Raw Material Store"
+    },
+    {
+      "Plant": "1200",
+      "Storage": "0202",
+      "Description": "Finished Goods Store"
+    },
+    {
+      "Plant": "1200",
+      "Storage": "0203",
+      "Description": "Packing Store"
+    },
+    {
+      "Plant": "1200",
+      "Storage": "0204",
+      "Description": "Quality Store"
+    }
+  ],
+
+
+  "CostCenterSet": [
+    {
+      "title": "CC1001",
+      "description": "Production Department"
+    },
+    {
+      "title": "CC1002",
+      "description": "Sales Department"
+    },
+    {
+      "title": "CC1003",
+      "description": "Finance Department"
+    },
+    {
+      "title": "CC1004",
+      "description": "Human Resources"
+    },
+    {
+      "title": "CC1005",
+      "description": "IT Department"
+    }
+  ]
+}

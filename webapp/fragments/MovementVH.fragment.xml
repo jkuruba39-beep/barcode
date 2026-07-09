@@ -1,0 +1,19 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="movementDialog"
+        title="Select Action"
+        search="onmovementearch"
+        confirm="onMovementConfirm"
+        cancel="onmovementCancel"
+        items="{master>/movementSet}">
+
+        <StandardListItem
+            title="{master>title}"
+            description="{master>description}" />
+
+    </SelectDialog>
+
+</core:FragmentDefinition>
